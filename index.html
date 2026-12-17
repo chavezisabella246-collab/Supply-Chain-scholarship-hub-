@@ -1064,22 +1064,22 @@ function richter(r){const c=cur(r),dl=c.closes,dd=dl?days(dl):null,live=dd!=null
 }
 
 /* ---------- resume builder ---------- */
-const EXPF=[['role','Role or title'],['org','Company or organization'],['where','City, state'],['dates','Dates, e.g. May 2026 – Aug 2026'],['bullets','Bullets: one per line. Verb + what you did + a number','ta']];
+const EXPF=[['role','Role or title'],['org','Company or organization'],['dates','Dates, e.g. May 2026 – Aug 2026'],['bullets','Bullets: one per line. Verb + what you did + a number','ta']];
 const ENT={edu:{label:'Education',add:'Add a school',f:[['school','School and college'],['degree','Degree and major'],['grad','Graduation, e.g. May 2028'],['gpa','GPA (only if 3.2 or higher)'],['notes','Honors or coursework, one per line','ta']]},exp:{label:'Experience',add:'Add a job or internship',f:EXPF},lead:{label:'Leadership and activities',add:'Add an activity',f:EXPF}};
 const blankEnt=k=>Object.fromEntries(ENT[k].f.map(([n])=>[n,'']));
 const KIND=k=>k==='edu'?'edu':'exp';
 /* Resumes are a list of sections. Older saved resumes (edu/exp/lead/skills/awards) are converted on load. */
-function mig(x){if(!x||x.secs)return x;const o={fit:x.fit||0,name:x.name||'',city:x.city||'',email:x.email||'',phone:x.phone||'',link:x.link||''};
+function mig(x){if(!x||x.secs)return x;const o={fit:x.fit||0,name:x.name||'',email:x.email||'',phone:x.phone||'',link:x.link||''};
  o.secs=[{t:'Education',k:'edu',e:x.edu||[blankEnt('edu')]},{t:'Experience',k:'exp',e:x.exp||[blankEnt('exp')]},{t:'Leadership',k:'exp',e:x.lead||[blankEnt('exp')]},{t:'Skills',k:'list',x:x.skills||''},{t:'Honors and Awards',k:'list',x:x.awards||''}];return o}
 const blankR=()=>mig({fit:0,edu:[blankEnt('edu')],exp:[blankEnt('exp')],lead:[blankEnt('exp')],skills:'',awards:''});
 /* Made-up example student. Every company, number and award here is invented. */
-const SAMPLE=mig({fit:1,name:'Jordan Rivera',city:'Fayetteville, AR',email:'jordan.rivera@example.com',phone:'(555) 010-0199',link:'linkedin.com/in/jordan-rivera-example',
+const SAMPLE=mig({fit:1,name:'Jordan Rivera',email:'jordan.rivera@example.com',phone:'(555) 010-0199',link:'linkedin.com/in/jordan-rivera-example',
  edu:[{school:'University of Arkansas, Sam M. Walton College of Business',degree:'B.S.B.A. in Supply Chain Management, minor in Business Analytics',grad:'May 2028',gpa:'3.8',notes:"Supply chain honor society, top 10% of junior class\nDean's List, five semesters"}],
- exp:[{role:'Supply Chain Analyst Intern',org:'Global Consumer Goods Company',where:'Rogers, AR',dates:'Jan 2027 – May 2027',bullets:"Quantified a $12M online sales gap by analyzing in-stock rates for 800+ items across 10 fulfillment centers and 52 weeks of data\nBuilt a roadmap to raise in-stock from 81% to 92%, ranking fixes for forecasting, item setup and weekly retailer replenishment calls"},
-  {role:'Supply Chain Engineering Intern',org:'Fortune 50 Retailer',where:'Bentonville, AR',dates:'Jun 2026 – Aug 2026',bullets:"Ran 40+ time studies across 6 distribution center zones, pinpointing a 2-minute check-in delay that cost 1,200+ labor hours a year\nDesigned a barcode check-in process projected to cut delays 30% and recover 400+ hours a year with almost no new equipment"},
-  {role:'Student Consultant, Retail Returns Project',org:'Campus Innovation Studio',where:'Fayetteville, AR',dates:'Aug 2025 – May 2026',bullets:"Interviewed 60 shoppers and store workers across 3 stores, turning their complaints into 12 design requirements\nPrototyped a self-service returns flow that cut checkout time 85% (4 minutes to 35 seconds) and won 1st place at Demo Day"}],
- lead:[{role:'President',org:'Supply Chain Student Organization',where:'Fayetteville, AR',dates:'Jan 2026 – Present',bullets:"Grew membership 45% to 180+ students in one year with a LinkedIn outreach plan run by a 5-person recruiting team\nDirect a 15-member executive board and added 4 employer partners for site visits and resume nights"},
-  {role:'Co-founder and Vice President',org:'Campus Book Drive Philanthropy',where:'Fayetteville, AR',dates:'Aug 2025 – May 2026',bullets:"Co-founded a book drive with a 12-member team, collecting 1,100 books for local schools, 120% above goal"}],
+ exp:[{role:'Supply Chain Analyst Intern',org:'Global Consumer Goods Company',dates:'Jan 2027 – May 2027',bullets:"Quantified a $12M online sales gap by analyzing in-stock rates for 800+ items across 10 fulfillment centers and 52 weeks of data\nBuilt a roadmap to raise in-stock from 81% to 92%, ranking fixes for forecasting, item setup and weekly retailer replenishment calls"},
+  {role:'Supply Chain Engineering Intern',org:'Fortune 50 Retailer',dates:'Jun 2026 – Aug 2026',bullets:"Ran 40+ time studies across 6 distribution center zones, pinpointing a 2-minute check-in delay that cost 1,200+ labor hours a year\nDesigned a barcode check-in process projected to cut delays 30% and recover 400+ hours a year with almost no new equipment"},
+  {role:'Student Consultant, Retail Returns Project',org:'Campus Innovation Studio',dates:'Aug 2025 – May 2026',bullets:"Interviewed 60 shoppers and store workers across 3 stores, turning their complaints into 12 design requirements\nPrototyped a self-service returns flow that cut checkout time 85% (4 minutes to 35 seconds) and won 1st place at Demo Day"}],
+ lead:[{role:'President',org:'Supply Chain Student Organization',dates:'Jan 2026 – Present',bullets:"Grew membership 45% to 180+ students in one year with a LinkedIn outreach plan run by a 5-person recruiting team\nDirect a 15-member executive board and added 4 employer partners for site visits and resume nights"},
+  {role:'Co-founder and Vice President',org:'Campus Book Drive Philanthropy',dates:'Aug 2025 – May 2026',bullets:"Co-founded a book drive with a 12-member team, collecting 1,100 books for local schools, 120% above goal"}],
  skills:'Tools: Excel (PivotTables, XLOOKUP, Solver), Power BI, SQL basics\nLanguages: English (native), Spanish (fluent)',
  awards:'1st place, intercollegiate supply chain case competition (out of 200 students), 2026\nSupply chain scholarship recipient, 2025 and 2026'});
 /* TESTING: PREFILL_DEMO fills "Build my resume" with the example on a first visit. Set it to false before launch. */
@@ -1091,7 +1091,7 @@ const hasR=x=>!!(x.name||x.email||x.secs.some(s=>s.k==='list'?String(s.x||'').tr
 let RMODE=store.get(KR,null)?'mine':'example';
 function fld(path,label,val,ta){const id='r-'+path.replace(/\./g,'-');return `<div class="rf${ta?' full':''}"><label for="${id}">${label}</label>${ta?`<textarea id="${id}" data-r="${path}" rows="3">${esc(val)}</textarea>`:`<input id="${id}" data-r="${path}" value="${esc(val)}" autocomplete="off">`}</div>`}
 const ib=(d,l,lab)=>`<button type="button" class="ib" ${d} aria-label="${lab}" title="${lab}">${l}</button>`;
-function rsForm(){let h=`<fieldset class="rbox"><legend>Contact</legend>${fld('name','Full name',R.name)}<div class="r2">${fld('city','City, state',R.city)}${fld('email','Email',R.email)}${fld('phone','Phone',R.phone)}${fld('link','LinkedIn',R.link)}</div></fieldset>`;
+function rsForm(){let h=`<fieldset class="rbox"><legend>Contact</legend>${fld('name','Full name',R.name)}<div class="r2">${fld('email','Email',R.email)}${fld('phone','Phone',R.phone)}${fld('link','LinkedIn',R.link)}</div></fieldset>`;
  const n=R.secs.length;
  R.secs.forEach((sc,i)=>{const kf=sc.k==='list'?null:ENT[KIND(sc.k)].f;
   h+=`<fieldset class="rbox" data-si="${i}"><div class="sech"><div class="rf"><label for="r-secs-${i}-t">Section title</label><input id="r-secs-${i}-t" data-r="secs.${i}.t" value="${esc(sc.t)}" autocomplete="off" class="sect"></div>
@@ -1101,13 +1101,13 @@ function rsForm(){let h=`<fieldset class="rbox"><legend>Contact</legend>${fld('n
   `<p style="margin:12px 0 0"><button type="button" class="btn small" data-radd="${i}">+ ${sc.k==='edu'?'Add a school':'Add an entry'}</button></p>`)+`</fieldset>`});
  return h+`<div class="addsec"><p class="fith" style="margin:0 0 8px">Add a section</p><div class="cta" style="margin:0"><button type="button" class="btn" data-addsec="exp">+ Section with entries</button><button type="button" class="btn" data-addsec="list">+ Simple list</button></div><p class="note" style="margin:8px 0 0">Entries work for Projects, Case Competitions or Research. Lists work for Certifications or Languages. Use the arrows to reorder.</p></div>`}
 const rul=s=>lines(s).length?`<ul>${lines(s).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-function rsHTML(X){const c=[X.city,X.email,X.phone,X.link].filter(Boolean).map(esc).join('  ·  ');
- const ent=sc=>sc.e.filter(filled).map(e=>sc.k==='edu'?`<div class="re"><div class="rl"><b>${esc(e.school)}</b><span>${esc(e.grad)}</span></div><div class="rl"><i>${esc(e.degree)}</i><span>${e.gpa?'GPA: '+esc(e.gpa):''}</span></div>${rul(e.notes)}</div>`:`<div class="re"><div class="rl"><b>${esc(e.org)}</b><span>${esc(e.where)}</span></div><div class="rl"><i>${esc(e.role)}</i><span>${esc(e.dates)}</span></div>${rul(e.bullets)}</div>`).join('');
+function rsHTML(X){const c=[X.email,X.phone,X.link].filter(Boolean).map(esc).join('  ·  ');
+ const ent=sc=>sc.e.filter(filled).map(e=>sc.k==='edu'?`<div class="re"><div class="rl"><b>${esc(e.school)}</b><span>${esc(e.grad)}</span></div><div class="rl"><i>${esc(e.degree)}</i><span>${e.gpa?'GPA: '+esc(e.gpa):''}</span></div>${rul(e.notes)}</div>`:`<div class="re"><div class="rl"><b>${esc(e.org)}</b><span>${esc(e.dates)}</span></div><div class="rl"><i>${esc(e.role)}</i></div>${rul(e.bullets)}</div>`).join('');
  const body=X.secs.map(sc=>{const b=sc.k==='list'?rul(sc.x):ent(sc);return b?`<h4>${esc(sc.t)}</h4>${b}`:''}).join('');
  return(X.name||c||body)?`<h3>${esc(X.name)}</h3><p class="rc">${c}</p>${body}`:`<p class="rempty">Your resume appears here as you type.</p>`}
 const rsPreview=()=>rsHTML(RMODE==='example'?SAMPLE:R);
-function rsText(){const o=[];if(R.name)o.push(R.name.toUpperCase());const c=[R.city,R.email,R.phone,R.link].filter(Boolean).join(' | ');if(c)o.push(c);
- for(const sc of R.secs){const a=sc.k==='list'?lines(sc.x):sc.e.filter(filled).flatMap(e=>sc.k==='edu'?[[e.school,e.grad].filter(Boolean).join(' | '),[e.degree,e.gpa&&'GPA: '+e.gpa].filter(Boolean).join(' | '),...lines(e.notes).map(x=>'• '+x)]:[[e.org,e.where].filter(Boolean).join(', '),[e.role,e.dates].filter(Boolean).join(' | '),...lines(e.bullets).map(x=>'• '+x)]);if(a.length)o.push('',String(sc.t).toUpperCase(),...a)}
+function rsText(){const o=[];if(R.name)o.push(R.name.toUpperCase());const c=[R.email,R.phone,R.link].filter(Boolean).join(' | ');if(c)o.push(c);
+ for(const sc of R.secs){const a=sc.k==='list'?lines(sc.x):sc.e.filter(filled).flatMap(e=>sc.k==='edu'?[[e.school,e.grad].filter(Boolean).join(' | '),[e.degree,e.gpa&&'GPA: '+e.gpa].filter(Boolean).join(' | '),...lines(e.notes).map(x=>'• '+x)]:[[e.org,e.dates].filter(Boolean).join(' | '),...(e.role?[e.role]:[]),...lines(e.bullets).map(x=>'• '+x)]);if(a.length)o.push('',String(sc.t).toUpperCase(),...a)}
  return o.join('\n')}
 /* ---- live coach ---- */
 const VERBS={led:'Directed, Headed, Guided, Ran',managed:'Oversaw, Coordinated, Ran',created:'Built, Designed, Launched',built:'Designed, Developed, Set up',developed:'Designed, Built, Launched',improved:'Cut, Raised, Streamlined',increased:'Grew, Raised, Boosted',analyzed:'Quantified, Diagnosed, Modeled',worked:'Partnered, Collaborated, Teamed',organized:'Planned, Coordinated, Hosted',presented:'Pitched, Briefed, Delivered'};
